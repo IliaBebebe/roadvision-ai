@@ -1,0 +1,14 @@
+{
+  "video_file": "video.mp4",
+  "duration_ms": 2000,
+  "width": 320,
+  "height": 240,
+  "fps_nominal": 10,
+  "codec": "h264",
+  "rotation_deg": 0,
+  "first_pts_us": 250000,
+  "video_anchor_elapsed_realtime_ns": 400250000000,
+  "video_anchor_utc_ms_estimate": 1795000000250,
+  "sync_method": "camerax_status_estimated",
+  "sync_uncertainty_ms": 125.5
+}

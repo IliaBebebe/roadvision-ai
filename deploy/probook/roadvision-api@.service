@@ -1,0 +1,22 @@
+[Unit]
+Description=RoadVision AI API (%i)
+After=postgresql.service
+
+[Service]
+User=roadvision
+Group=roadvision
+WorkingDirectory=/opt/roadvision/app
+EnvironmentFile=/etc/roadvision/runtime.env
+EnvironmentFile=/etc/roadvision/%i.env
+ExecStart=/opt/roadvision/venv/bin/python -m uvicorn backend.main:create_app --factory --host 127.0.0.1 --port ${ROADVISION_PORT} --no-proxy-headers
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/roadvision
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

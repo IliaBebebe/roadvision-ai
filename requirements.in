@@ -1,0 +1,12 @@
+alembic
+av
+fastapi
+geoalchemy2
+httpx2
+jsonschema
+onnxruntime
+opencv-python-headless
+psycopg[binary]
+pytest
+sqlalchemy
+uvicorn

@@ -1,0 +1,24 @@
+[Unit]
+Description=RoadVision AI video worker
+After=postgresql.service
+
+[Service]
+User=roadvision
+Group=roadvision
+WorkingDirectory=/opt/roadvision/app
+EnvironmentFile=/etc/roadvision/runtime.env
+ExecStart=/opt/roadvision/venv/bin/python -m worker --watch --model /opt/roadvision/model.onnx
+Nice=8
+CPUQuota=200%
+MemoryHigh=1200M
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/roadvision
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

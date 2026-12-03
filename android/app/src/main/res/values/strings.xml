@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">RoadVision AI</string>
+    <string name="server">Подключение</string>
+    <string name="start_recording">Начать запись</string>
+    <string name="stop_recording">Завершить запись</string>
+    <string name="camera_preview">Предпросмотр задней камеры</string>
+    <string name="camera_permission_needed">Для записи разрешите доступ к камере</string>
+    <string name="trips">Поездки</string>
+    <string name="empty_trips">Записанных поездок пока нет</string>
+    <string name="server_address">Адрес сервера</string>
+    <string name="server_token">Токен загрузки</string>
+    <string name="connection_instructions">Возьмите адрес и ключ загрузки у владельца сервера. Поездки отправляются через доступную сеть.</string>
+    <string name="connection_needed">Вы можете записать поездку сейчас и поделиться ZIP. Для автоотправки настройте подключение.</string>
+    <string name="automatic_upload">Поездки отправляются автоматически. Загрузка расходует мобильный трафик.</string>
+    <string name="check_connection">Проверить</string>
+    <string name="checking_connection">Проверяем адрес и токен…</string>
+    <string name="connection_network_needed">Подключитесь к сети, чтобы проверить сервер.</string>
+    <string name="connection_ready">Сервер доступен, токен подходит. Нажмите «Сохранить».</string>
+    <string name="connection_denied">Сервер ответил, но токен не подошёл. Скопируйте токен загрузки целиком.</string>
+    <string name="connection_wrong_server">По этому адресу нет актуального API RoadVision. Проверьте адрес и версию сервера.</string>
+    <string name="connection_server_busy">Сервер запущен, но хранилище недоступно. Сообщите владельцу сервера.</string>
+    <string name="connection_server_error">Сервер вернул ошибку. Сообщите владельцу сервера.</string>
+    <string name="connection_unreachable">Не удалось связаться с сервером. Проверьте адрес, сеть и запуск сервера.</string>
+    <string name="invalid_address">Введите полный адрес сервера с http:// или https://.</string>
+    <string name="invalid_token">Вставьте токен загрузки без пробелов.</string>
+    <string name="enable_camera">Разрешить камеру</string>
+    <string name="enable_precise_location">Разрешить точное местоположение</string>
+    <string name="enable_gps">Включить геолокацию</string>
+    <string name="recording_help">Держите приложение открытым во время записи.</string>
+    <string name="share_zip">Поделиться ZIP</string>
+    <string name="share_trip">Передать архив поездки</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+</resources>

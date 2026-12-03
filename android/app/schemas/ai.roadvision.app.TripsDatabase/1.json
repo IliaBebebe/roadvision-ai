@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "9ae674769a17acf7ec9c85884b7a31db",
+    "entities": [
+      {
+        "tableName": "trips",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `startedUtcMs` INTEGER NOT NULL, `startedElapsedNs` INTEGER NOT NULL, `state` TEXT NOT NULL, `cameraStartedElapsedNs` INTEGER, `cameraFinalizedElapsedNs` INTEGER, `gpsPoints` INTEGER NOT NULL, `progress` INTEGER NOT NULL, `error` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedUtcMs",
+            "columnName": "startedUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedElapsedNs",
+            "columnName": "startedElapsedNs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cameraStartedElapsedNs",
+            "columnName": "cameraStartedElapsedNs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "cameraFinalizedElapsedNs",
+            "columnName": "cameraFinalizedElapsedNs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "gpsPoints",
+            "columnName": "gpsPoints",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "progress",
+            "columnName": "progress",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "error",
+            "columnName": "error",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9ae674769a17acf7ec9c85884b7a31db')"
+    ]
+  }
+}

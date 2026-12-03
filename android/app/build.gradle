@@ -1,0 +1,80 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.devtools.ksp'
+}
+
+def serverUrl = providers.environmentVariable('ROADVISION_AUTO_URL').orElse('').get().trim()
+def invitationPath = providers.environmentVariable('ROADVISION_INVITE_FILE').orElse('').get()
+def invitation = invitationPath ? file(invitationPath).getText('UTF-8').trim() : ''
+def testRecordings = providers.environmentVariable('ROADVISION_TEST_RECORDINGS').orElse('0').get() == '1'
+def updateUrl = providers.environmentVariable('ROADVISION_UPDATE_URL')
+        .orElse('https://roadvision.rexcorp.space/android-updates/latest.json').get()
+def appVersionCode = providers.environmentVariable('ROADVISION_VERSION_CODE').orElse('7').get().toInteger()
+def appVersionName = providers.environmentVariable('ROADVISION_VERSION_NAME').orElse('0.4.0').get()
+if ((serverUrl.isEmpty() != invitation.isEmpty()) || (!invitation.isEmpty() && !(invitation ==~ /[0-9a-f]{64}/))) {
+    throw new GradleException('Provide both ROADVISION_AUTO_URL and a valid ROADVISION_INVITE_FILE.')
+}
+if (serverUrl && !(serverUrl.startsWith('https://') || serverUrl.startsWith('http://10.0.2.2:'))) {
+    throw new GradleException('Use HTTPS for a prepared APK. The emulator can use http://10.0.2.2.')
+}
+
+android {
+    namespace 'ai.roadvision.app'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'ai.roadvision.app'
+        minSdk 29
+        targetSdk 36
+        versionCode appVersionCode
+        versionName appVersionName
+        buildConfigField 'String', 'AUTOMATIC_SERVER', groovy.json.JsonOutput.toJson(serverUrl)
+        buildConfigField 'String', 'DEVICE_INVITATION', groovy.json.JsonOutput.toJson(invitation)
+        buildConfigField 'boolean', 'TEST_RECORDINGS', testRecordings.toString()
+        buildConfigField 'String', 'UPDATE_MANIFEST_URL', groovy.json.JsonOutput.toJson(updateUrl)
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        pilot {
+            initWith release
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+kotlin {
+    jvmToolchain(17)
+}
+
+ksp {
+    arg('room.schemaLocation', file('schemas').path)
+}
+
+dependencies {
+    implementation 'androidx.activity:activity-ktx:1.11.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.4'
+    implementation 'androidx.camera:camera-camera2:1.5.2'
+    implementation 'androidx.camera:camera-lifecycle:1.5.2'
+    implementation 'androidx.camera:camera-video:1.5.2'
+    implementation 'androidx.camera:camera-view:1.5.2'
+    implementation 'androidx.room:room-runtime:2.8.4'
+    implementation 'androidx.room:room-ktx:2.8.4'
+    ksp 'androidx.room:room-compiler:2.8.4'
+    implementation 'androidx.work:work-runtime-ktx:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+}
