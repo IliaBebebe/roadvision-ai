@@ -1,0 +1,5 @@
+/dist/
+/download/dist/
+/download/.wrangler/
+/.hallmark/
+/.parallax-source/

@@ -1,0 +1,138 @@
+.download-header {
+  border-block-end: 1px solid var(--line);
+}
+
+.download-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding-block: 0.6rem;
+}
+
+.install-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+}
+
+.install-link:hover {
+  color: var(--text);
+}
+
+.download-hero,
+.install-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: var(--column-gap);
+}
+
+.download-hero {
+  align-items: center;
+  padding-block: clamp(2.5rem, 5.2vw, 5rem);
+}
+
+.download-copy h1 {
+  font-size: clamp(2.6rem, 5.4vw, 5.05rem);
+  line-height: 1.04;
+  text-wrap: initial;
+}
+
+.download-copy p {
+  max-width: 26ch;
+  margin-block: 1.25rem 1.8rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+
+.download-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.download-button {
+  gap: 0.65rem;
+  min-height: 3.55rem;
+  padding-inline: 1.35rem;
+  font-size: 1rem;
+}
+
+.download-button span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.download-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  object-fit: cover;
+  object-position: 79% center;
+}
+
+.install-guide {
+  padding-block: clamp(2.6rem, 5vw, 4.75rem);
+  background: var(--paper);
+  color: var(--paper-text);
+}
+
+.install-guide h2 {
+  font-size: clamp(2.25rem, 4vw, 3.85rem);
+  text-wrap: initial;
+}
+
+.install-guide p {
+  max-width: 51ch;
+  margin-block-start: 0.6rem;
+  color: var(--paper-muted);
+}
+
+.install-intro p {
+  max-width: 29ch;
+}
+
+.install-steps {
+  padding-inline-start: 1.9rem;
+}
+
+.install-steps li {
+  padding-inline-start: 0.4rem;
+}
+
+.install-steps li + li {
+  margin-block-start: 1.2rem;
+  padding-block-start: 1.2rem;
+  border-block-start: 1px solid var(--paper-line);
+}
+
+.install-steps li::marker {
+  color: var(--paper-accent);
+  font-weight: 800;
+}
+
+@media (max-width: 48rem) {
+  .download-hero,
+  .install-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .download-copy h1 {
+    font-size: clamp(2.35rem, 9.5vw, 4.25rem);
+  }
+
+  .download-photo {
+    aspect-ratio: 16 / 10;
+    object-position: center 64%;
+  }
+}

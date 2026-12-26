@@ -1,0 +1,10 @@
+{
+  "name": "roadvision-android-download",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" },
+  "routes": [
+    { "pattern": "download.roadvision.rexcorp.space", "custom_domain": true }
+  ]
+}

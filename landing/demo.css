@@ -1,0 +1,258 @@
+.demo .demo-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--column-gap);
+  margin-bottom: 48px;
+}
+
+.demo .demo-heading h2 {
+  margin: 0;
+}
+
+.demo .demo-heading p {
+  max-width: 390px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.demo .demo-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.demo .demo-map {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--demo-map-bg);
+}
+
+.demo .demo-map-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.demo .demo-map-key {
+  color: var(--muted);
+}
+
+.demo .demo-map-stage {
+  position: relative;
+  flex: 1;
+  min-height: 375px;
+  isolation: isolate;
+}
+
+.demo #demo-map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.demo .demo-map-marker {
+  position: absolute;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--demo-map-bg);
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 4px 18px var(--demo-shadow);
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.demo .demo-map-marker span {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.demo .demo-map-marker[data-demo-defect="D00"] { left: 24%; top: 58%; }
+.demo .demo-map-marker[data-demo-defect="D10"] { left: 43%; top: 34%; }
+.demo .demo-map-marker[data-demo-defect="D20"] { left: 63%; top: 64%; }
+.demo .demo-map-marker[data-demo-defect="D40"] { left: 81%; top: 28%; }
+
+.demo .demo-map-marker[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--marked-ink);
+  box-shadow: 0 0 0 7px var(--demo-shadow), 0 4px 18px var(--demo-shadow);
+}
+
+.demo .demo-map-marker:hover {
+  background: var(--accent);
+  color: var(--marked-ink);
+}
+
+.demo .demo-route-end {
+  position: absolute;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.demo .demo-route-start { left: 8%; top: 84%; }
+.demo .demo-route-finish { right: 6%; top: 6%; }
+
+.demo .demo-defect-selector {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.demo .demo-defect-selector button {
+  display: flex;
+  min-height: 52px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 16px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--demo-map-bg);
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: left;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.demo .demo-defect-selector button:last-child { border-right: 0; }
+.demo .demo-defect-selector button span { color: var(--text); font-family: var(--mono); font-size: 0.8125rem; }
+.demo .demo-defect-selector button:hover { color: var(--text); background: var(--demo-road); }
+.demo .demo-defect-selector button[aria-pressed="true"] { background: var(--demo-road); color: var(--text); }
+.demo .demo-defect-selector button[aria-pressed="true"] span { color: var(--accent); }
+
+.demo .demo-inspector {
+  min-width: 0;
+  padding: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.demo .demo-inspector-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.demo #demo-defect-code { color: var(--accent); font-family: var(--mono); }
+
+.demo .demo-frame-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.demo .demo-frame-switch button {
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8125rem;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.demo .demo-frame-switch button[aria-pressed="true"] { background: var(--line); color: var(--text); }
+.demo .demo-frame-switch button:hover { color: var(--text); }
+.demo .demo-frame-figure { margin: 0; }
+.demo .demo-frame-view { position: relative; overflow: clip; border-radius: var(--radius); background: var(--ink); }
+.demo #demo-frame { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+
+.demo .demo-annotation {
+  position: absolute;
+  inset: 30% 23% 20%;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.demo .demo-annotation span {
+  position: absolute;
+  bottom: 100%;
+  left: -2px;
+  padding: 4px 8px;
+  background: var(--accent);
+  color: var(--marked-ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.demo .demo-frame-view[data-frame-mode="original"] .demo-annotation { display: none; }
+.demo .demo-frame-view[data-defect="D00"] .demo-annotation { inset: 18% 40% 10% 27%; }
+.demo .demo-frame-view[data-defect="D10"] .demo-annotation { inset: 40% 10% 29%; }
+.demo .demo-frame-view[data-defect="D20"] .demo-annotation { inset: 20% 15% 15%; }
+
+.demo .demo-frame-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
+.demo .demo-inspector-copy { min-height: 116px; padding-top: 20px; }
+.demo .demo-inspector-copy h3 { margin: 0 0 8px; font-size: 1.375rem; line-height: 1.25; }
+.demo .demo-inspector-copy p { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.6; }
+.demo .demo-inspector-note { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.demo .demo-inspector-note p { color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.demo .demo-disclosure { max-width: 800px; margin: 16px 0 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.65; }
+.demo .demo-jump { display: none; }
+.demo #demo-route, .demo #demo-inspector { scroll-margin-block-start: 1.5rem; }
+.demo :is(#demo-route, #demo-inspector):focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+.demo button:disabled { cursor: default; opacity: 0.55; }
+.demo button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.demo .demo-defect-selector button:focus-visible,
+.demo .demo-frame-switch button:focus-visible { position: relative; z-index: 1; outline-offset: -3px; }
+
+@media (max-width: 1050px) {
+  .demo .demo-defect-selector button { padding-inline: 8px; font-size: 0.78rem; }
+  .demo .demo-inspector { padding: 20px; }
+}
+
+@media (max-width: 850px) {
+  .demo .demo-heading { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 32px; }
+  .demo .demo-heading p { max-width: 540px; }
+  .demo .demo-workspace { grid-template-columns: minmax(0, 1fr); }
+  .demo .demo-map-stage { min-height: 360px; }
+  .demo .demo-inspector { padding: 24px; border-top: 1px solid var(--line); border-left: 0; }
+  .demo .demo-inspector-copy { min-height: 0; }
+  .demo .demo-defect-selector button { padding-inline: 16px; font-size: 0.8125rem; }
+  .demo .demo-jump { display: flex; align-items: center; justify-self: start; min-height: 44px; margin-inline: 24px; color: var(--accent); font-size: 0.9rem; text-underline-offset: 0.2em; }
+  .demo .demo-jump-back { margin: 8px 0 0; }
+}
+
+@media (max-width: 480px) {
+  .demo .demo-map-caption { flex-direction: column; gap: 8px; padding: 16px; }
+  .demo .demo-map-stage { min-height: 285px; }
+  .demo .demo-defect-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo .demo-defect-selector button { padding-inline: 16px; }
+  .demo .demo-defect-selector button:nth-child(2) { border-right: 0; }
+  .demo .demo-defect-selector button:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .demo .demo-inspector { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo button { transition: none; }
+}

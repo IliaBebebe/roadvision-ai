@@ -119,7 +119,7 @@ mv -Tf "$link" "$web/current"
 nginx_reloaded=1
 systemctl reload nginx
 for attempt in {1..12}; do
-    code=$(curl -sS --noproxy '*' --max-time 4 --resolve "$domain:443:127.0.0.1" -o /dev/null -w '%{http_code}' "https://$domain/")
+    code=$(curl -sS --noproxy '*' --max-time 4 --resolve "$domain:443:127.0.0.1" -o /dev/null -w '%{http_code}' "https://$domain/cabinet/")
     api_code=$(curl -sS --noproxy '*' --max-time 4 --resolve "$domain:443:127.0.0.1" -o "$backup/api-probe.json" -w '%{http_code}' "https://$domain/api/v1/trips")
     if test "$api_code" = 200; then
         echo 'Anonymous API protected-route check unexpectedly succeeded' >&2
@@ -132,4 +132,4 @@ echo "Origin probe: page $code, anonymous trips $api_code"
 test "$code" = 302
 test "$api_code" = 401
 grep -Fq 'rex_id_required' "$backup/api-probe.json"
-echo "RoadVision web responds on https://$domain/ (page $code, anonymous trips $api_code). Backup: $backup"
+echo "RoadVision cabinet responds on https://$domain/cabinet/ (page $code, anonymous trips $api_code). Backup: $backup"

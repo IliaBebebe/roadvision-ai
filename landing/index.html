@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="RoadVision AI обследует дороги с велосипеда. Android записывает видео и GPS, модель находит повреждения, оператор проверяет их на карте.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Дефекты дорог на карте | RoadVision AI">
+  <meta property="og:description" content="Обследование дорог с велосипеда. От записи видео и GPS до проверки находок на карте.">
+  <title>Дефекты дорог на карте | RoadVision AI</title>
+  <link rel="icon" href="assets/roadvision.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="parallax.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="RoadVision AI, в начало">
+        <span class="brand-mark" aria-hidden="true"></span><span>RoadVision <span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы лендинга">
+        <a href="#workflow">Как работает</a>
+        <a href="#demo">Демо</a>
+        <a href="#validation">Испытания</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button button-header" href="https://roadvision-ai.rexcorp.space/cabinet/">Кабинет</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-artwork" aria-hidden="true">
+        <!-- parallax:preview -->
+        <picture class="hero-plane hero-preview">
+          <source media="(max-width: 700px)" srcset="assets/bike-road-mobile.webp" width="680" height="640">
+          <img src="assets/bike-road.webp" width="1536" height="1024" alt="" fetchpriority="high">
+        </picture>
+        <!-- /parallax:preview -->
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">Дефекты дорог<br><span>на карте</span></h1>
+          <p>RoadVision AI строит карту повреждений по видео и GPS-треку с велосипеда.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://download.roadvision.rexcorp.space/">Скачать для Android</a>
+            <a class="button button-secondary" href="#demo">Попробовать демо</a>
+          </div>
+        </div>
+        <p class="hero-caption">Иллюстрация обследования</p>
+      </div>
+    </section>
+
+    <div class="field-strip">
+      <dl class="container field-grid">
+        <div><dt>Android 10+</dt><dd>Видео и GPS даже без связи</dd></div>
+        <div><dt>4 класса</dt><dd>Трещины и выбоины</dd></div>
+        <div><dt>CSV и GeoJSON</dt><dd>Выгрузка для дальнейшего анализа</dd></div>
+      </dl>
+    </div>
+
+    <section id="workflow" class="section workflow" aria-labelledby="workflow-title">
+      <div class="container workflow-grid">
+        <div class="workflow-intro">
+          <h2 id="workflow-title">От поездки<br>до находки</h2>
+          <p>Для записи нужны велосипед, крепление и смартфон с задней камерой и GPS. Обработка выполняется после поездки.</p>
+        </div>
+        <ol class="workflow-list">
+          <li>
+            <span class="workflow-number" aria-hidden="true">01</span>
+            <div><h3>Записать дорогу</h3><p>Android сохраняет видео и GPS локально. После остановки записи приложение собирает ZIP из MP4, GPS-трека и метаданных.</p></div>
+          </li>
+          <li>
+            <span class="workflow-number" aria-hidden="true">02</span>
+            <div><h3>Доставить архив</h3><p>Архив остаётся в очереди до появления сети. Сервер принимает его частями и распознаёт повторную загрузку той же поездки.</p></div>
+          </li>
+          <li>
+            <span class="workflow-number" aria-hidden="true">03</span>
+            <div><h3>Найти повреждения</h3><p>YOLO11n ищет четыре класса дефектов. Трекер связывает срабатывания на соседних кадрах, сервер сохраняет исходный и размеченный снимки.</p></div>
+          </li>
+          <li>
+            <span class="workflow-number" aria-hidden="true">04</span>
+            <div><h3>Проверить наблюдения</h3><p>Оператор изучает маршрут и снимки, подтверждает, отклоняет или меняет класс. Решения сохраняются в истории.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="demo-heading">
+          <h2 id="demo-title">Находки<br>на маршруте</h2>
+          <p>Выберите точку и сравните исходный кадр с разметкой. Так оператор проверяет наблюдение перед сохранением решения.</p>
+        </div>
+        <div class="demo-workspace">
+          <div class="demo-map">
+            <div class="demo-map-caption"><span>Учебная схема</span><span class="demo-map-key">Маршрут и наблюдения</span></div>
+            <div id="demo-route" class="demo-map-stage" role="group" aria-label="Учебный маршрут с четырьмя типами дефектов" tabindex="-1">
+              <canvas id="demo-map-canvas" aria-hidden="true"></canvas>
+              <span class="demo-route-end demo-route-start">Старт</span>
+              <span class="demo-route-end demo-route-finish">Финиш</span>
+              <button type="button" class="demo-map-marker" data-demo-defect="D00" aria-pressed="false" aria-label="Продольная трещина, D00" disabled><span>D00</span></button>
+              <button type="button" class="demo-map-marker" data-demo-defect="D10" aria-pressed="false" aria-label="Поперечная трещина, D10" disabled><span>D10</span></button>
+              <button type="button" class="demo-map-marker" data-demo-defect="D20" aria-pressed="false" aria-label="Сетчатые трещины, D20" disabled><span>D20</span></button>
+              <button type="button" class="demo-map-marker" data-demo-defect="D40" aria-pressed="true" aria-label="Выбоина, D40" disabled><span>D40</span></button>
+            </div>
+            <div class="demo-defect-selector" role="group" aria-label="Выберите тип дефекта">
+              <button type="button" data-demo-defect="D00" aria-pressed="false" disabled><span>D00</span>Продольная</button>
+              <button type="button" data-demo-defect="D10" aria-pressed="false" disabled><span>D10</span>Поперечная</button>
+              <button type="button" data-demo-defect="D20" aria-pressed="false" disabled><span>D20</span>Сетчатые</button>
+              <button type="button" data-demo-defect="D40" aria-pressed="true" disabled><span>D40</span>Выбоина</button>
+            </div>
+          </div>
+          <a class="demo-jump" href="#demo-inspector">Посмотреть выбранный кадр</a>
+          <div id="demo-inspector" class="demo-inspector" tabindex="-1">
+            <div class="demo-inspector-top"><span>Карточка наблюдения</span><span id="demo-defect-code">D40</span></div>
+            <div class="demo-frame-switch" role="group" aria-label="Отображение кадра">
+              <button type="button" data-demo-frame="original" aria-pressed="false" disabled>Исходный кадр</button>
+              <button type="button" data-demo-frame="annotated" aria-pressed="true" disabled>С разметкой</button>
+            </div>
+            <figure class="demo-frame-figure">
+              <div class="demo-frame-view" data-frame-mode="annotated" data-defect="D40">
+                <img id="demo-frame" src="assets/d40.webp" width="720" height="480" loading="lazy" decoding="async" alt="Иллюстрация выбоины в асфальте">
+                <div class="demo-annotation" aria-hidden="true"><span>D40</span></div>
+              </div>
+              <figcaption>Иллюстрация класса и условная рамка</figcaption>
+            </figure>
+            <div class="demo-inspector-copy" aria-live="polite" aria-atomic="true">
+              <h3 id="demo-defect-title">Выбоина</h3>
+              <p id="demo-defect-description">Локальное разрушение покрытия. Исходный снимок помогает оператору оценить находку и подтвердить её класс.</p>
+            </div>
+            <div class="demo-inspector-note"><p>В кабинете оператор может подтвердить, отклонить или изменить класс наблюдения.</p></div>
+            <a class="demo-jump demo-jump-back" href="#demo-route">Вернуться к точкам</a>
+          </div>
+        </div>
+        <p class="demo-disclosure">Учебный маршрут и созданные ИИ иллюстрации показывают принцип интерфейса. Координаты и результаты реальной поездки здесь не используются.</p>
+        <noscript><p class="demo-disclosure">Интерактивный выбор доступен при включённом JavaScript. Выше показан пример выбоины D40.</p></noscript>
+      </div>
+    </section>
+
+    <section id="georeference" class="section georeference" aria-labelledby="geo-title">
+      <div class="container geo-grid">
+        <div class="geo-copy">
+          <h2 id="geo-title">Как ставится<br>метка на карте</h2>
+          <p>Сервер берёт время показа кадра (<abbr title="метка времени показа">PTS</abbr>), переводит его в шкалу монотонного времени телефона и ищет соседние GPS-замеры.</p>
+          <p>Метка показывает оценку положения смартфона. Если привязку вычислить нельзя, наблюдение остаётся в списке без координат.</p>
+        </div>
+        <figure class="gps-figure">
+          <div class="gps-diagram" aria-hidden="true">
+            <div class="gps-track gps-track-video"><span>Кадры видео</span><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="gps-track gps-track-points"><span>Замеры GPS</span><i></i><i></i><i></i></div>
+            <span class="gps-cursor"></span>
+            <span class="gps-label">Оценка позиции</span>
+          </div>
+          <figcaption>Схема сопоставления кадра с GPS-замерами</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="validation" class="section validation" aria-labelledby="validation-title">
+      <div class="container">
+        <div class="section-heading validation-heading">
+          <h2 id="validation-title">Испытания<br>прототипа</h2>
+          <p>29 ноября 2026 года на эмуляторе прошли полный цикл: офлайн-запись, отправка при возврате Wi-Fi, анализ видео и подтверждение находки в браузере.</p>
+        </div>
+        <dl class="proof-grid" aria-label="Проверки 29 ноября 2026 года">
+          <div><dt>Android 16</dt><dd>Эмулятор с версией 0.4.0, дорожным клипом и имитированным GPS</dd></div>
+          <div><dt>30</dt><dd>Пройденных Python-тестов с PostgreSQL/PostGIS и ONNX</dd></div>
+          <div><dt>7</dt><dd>Пройденных Android-юнит-тестов. Также прошли Lint и сборка APK.</dd></div>
+        </dl>
+        <div class="validation-next">
+          <h3>Что осталось измерить</h3>
+          <p>Точность детектора и частоту дублей на размеченных данных. Полевой заезд на физическом телефоне нужен для проверки погрешности GPS-привязки, мобильной отправки и докачки после обрыва.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <h2 id="faq-title">Вопросы<br>о проекте</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Нужен ли интернет во время поездки?</summary>
+            <p>Видео и GPS записываются без интернета. После завершения поездки ZIP ждёт подключения в очереди. В проверенном сценарии отправка началась автоматически при возврате Wi-Fi.</p>
+          </details>
+          <details>
+            <summary>Какие дефекты распознаёт модель?</summary>
+            <p>Продольные трещины (D00), поперечные трещины (D10), сетчатые трещины (D20) и выбоины (D40). Используется YOLO11n RDD2022 Multi-Country в формате ONNX.</p>
+          </details>
+          <details>
+            <summary>Может ли одна яма появиться несколько раз?</summary>
+            <p>Внутри поездки трекер связывает повторные срабатывания на соседних кадрах. Наблюдения из разных поездок оператор может связать вручную. Степень сокращения дублей проверят на расширенной размеченной выборке.</p>
+          </details>
+          <details>
+            <summary>Что можно делать в кабинете?</summary>
+            <p>Открывать поездки и маршруты, фильтровать находки, сверять снимки, проверять общую очередь и экспортировать данные в CSV или GeoJSON. В размещённый кабинет входят через REX ID владельца.</p>
+          </details>
+          <details>
+            <summary>Можно ли определить глубину выбоины?</summary>
+            <p>Кадр показывает видимое состояние покрытия и область срабатывания модели. Для измерения глубины и точных размеров требуется отдельный метод измерения.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="access" class="callout" aria-labelledby="access-title">
+      <div class="container callout-inner">
+        <div>
+          <h2 id="access-title">Начните с карты</h2>
+          <p>Учебная схема работает на этой странице. Для работы с архивом поездок войдите в кабинет с учётной записью <abbr title="Система входа в кабинет">REX ID</abbr>.</p>
+        </div>
+        <div class="callout-actions">
+          <a class="button button-inverse" href="#demo">Учебная карта</a>
+          <a class="button button-inverse-outline" href="https://roadvision-ai.rexcorp.space/cabinet/">Открыть кабинет</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="RoadVision AI, в начало"><span class="brand-mark" aria-hidden="true"></span><span>RoadVision <span class="brand-ai">AI</span></span></a>
+      <p>Прототип обследования дорожного покрытия</p>
+      <a class="footer-top" href="#top">К началу страницы</a>
+    </div>
+  </footer>
+</body>
+</html>
